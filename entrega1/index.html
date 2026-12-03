@@ -16,201 +16,255 @@
 
         body {
             font-family: 'Fredoka', cursive, sans-serif;
-            background: #fdf2f8 url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;
-            color: #333;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            /* Fondo espejo de agua Y2K acorde al portafolio */
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 38%),
+                radial-gradient(circle at 82% 18%, rgba(249, 168, 212, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 78% 82%, rgba(244, 114, 182, 0.35) 0%, transparent 50%),
+                linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 45%, #fce7f3 100%);
+            color: #881337;
+            padding: 24px 16px;
         }
 
+        /* Carcasa exterior metálica rosada */
         .frame {
-            width: 1000px;
+            width: 1060px;
+            max-width: 100%;
             background: linear-gradient(135deg, 
                 #fce7f3 0%, 
-                #f472b6 20%, 
-                #f43f5e 45%, 
-                #fda4af 55%, 
-                #e11d48 80%, 
-                #881337 100%);
-            border: 4px solid #fff1f2;
-            border-radius: 40px;
-            padding: 20px;
-            box-shadow: 0 30px 60px rgba(136, 19, 55, 0.4), inset 0 4px 10px rgba(255, 255, 255, 0.9);
+                #f472b6 22%, 
+                #f43f5e 48%, 
+                #fda4af 60%, 
+                #e11d48 85%, 
+                #9f1239 100%);
+            border: 4px solid #ffffff;
+            border-radius: 38px;
+            padding: 16px;
+            box-shadow: 
+                0 24px 50px rgba(136, 19, 55, 0.28),
+                inset 0 4px 10px rgba(255, 255, 255, 0.9);
             position: relative;
         }
 
+        /* Tablero interior claro estilo lámina técnica rosada */
         .board {
-            background-color: #2e1065;
+            background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fdf2f8 100%);
             border: 3px solid #fecdd3;
-            border-radius: 20px;
-            padding: 25px;
+            border-radius: 24px;
+            padding: 26px 28px;
             display: grid;
             grid-template-columns: 280px 1fr 280px;
-            gap: 20px;
-            position: relative;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
-            color: #fff;
+            gap: 22px;
+            align-items: start;
+            box-shadow: inset 0 2px 12px rgba(244, 63, 94, 0.08);
         }
 
         .header-title {
             grid-column: 1 / -1;
             text-align: center;
-            border-bottom: 2px dashed rgba(255,255,255,0.3);
-            padding-bottom: 12px;
-            margin-bottom: 10px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #fda4af;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-pill {
+            background: linear-gradient(90deg, #f43f5e, #ec4899);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 4px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 6px rgba(244, 63, 94, 0.3);
         }
 
         .header-title h1 {
-            font-size: 1.8rem;
-            color: #ffffff;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #881337;
+            letter-spacing: 0.5px;
         }
 
         .header-title p {
-            font-size: 0.9rem;
-            color: #fef08a;
+            font-size: 0.92rem;
+            color: #be185d;
             font-weight: 600;
         }
 
         .column {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
 
         .section-title {
-            font-size: 1.1rem;
-            color: #fef08a;
-            border-bottom: 2px solid #f43f5e;
-            padding-bottom: 4px;
-            text-transform: uppercase;
+            font-size: 0.95rem;
+            color: #ffffff;
+            background: linear-gradient(90deg, #e11d48 0%, #f472b6 100%);
+            padding: 7px 14px;
+            border-radius: 12px;
+            text-align: center;
             letter-spacing: 1px;
             font-weight: 700;
+            box-shadow: 0 3px 8px rgba(225, 29, 72, 0.22);
         }
 
         .card {
-            background: linear-gradient(180deg, rgba(131, 24, 67, 0.8) 0%, rgba(190, 24, 93, 0.8) 100%);
-            border: 1px solid #fda4af;
-            border-radius: 12px;
-            padding: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            background: #ffffff;
+            border: 2px solid #fbcfe8;
+            border-left: 5px solid #f43f5e;
+            border-radius: 16px;
+            padding: 13px 14px;
+            box-shadow: 0 6px 14px rgba(190, 24, 93, 0.08);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #f472b6;
+            box-shadow: 0 10px 20px rgba(225, 29, 72, 0.14);
         }
 
         .card h3 {
-            font-size: 0.95rem;
-            color: #ffffff;
+            font-size: 0.98rem;
+            color: #881337;
             margin-bottom: 4px;
+            font-weight: 700;
         }
 
         .card p {
-            font-size: 0.8rem;
-            color: #ffe4e6;
-            line-height: 1.3;
+            font-size: 0.82rem;
+            color: #6b213c;
+            line-height: 1.38;
         }
 
         .badge {
             display: inline-block;
-            background: #f43f5e;
-            color: white;
-            font-size: 0.65rem;
+            background: #ffe4e6;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+            font-size: 0.66rem;
             font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
             margin-bottom: 6px;
             text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
+        /* Visor Central de Lámina Técnica */
         .center-display {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            background: #fff5f7;
+            border: 2px solid #fecdd3;
+            border-radius: 22px;
+            padding: 16px;
+            box-shadow: inset 0 2px 8px rgba(244, 63, 94, 0.06);
+        }
+
+        .image-stage {
+            width: 100%;
+            height: 275px;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 2px solid #fbcfe8;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(136, 19, 55, 0.1);
+            cursor: zoom-in;
             position: relative;
         }
 
         .toaster-img {
             width: 100%;
-            height: 230px;
-            object-fit: cover;
-            border-radius: 16px;
-            border: 3px solid #fecdd3;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
-            transition: all 0.2s ease;
-            cursor: pointer;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        .image-stage:hover .toaster-img {
+            transform: scale(1.03);
+        }
+
+        .img-caption {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #be185d;
         }
 
         .img-selector {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 10px;
+            gap: 8px;
+            margin-top: 12px;
             width: 100%;
             justify-content: center;
         }
 
         .img-btn {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffe4e6;
-            border: 1px solid #fda4af;
-            padding: 6px 10px;
-            border-radius: 12px;
+            background: #ffffff;
+            color: #9f1239;
+            border: 2px solid #fbcfe8;
+            padding: 7px 14px;
+            border-radius: 999px;
             font-family: 'Fredoka', cursive, sans-serif;
-            font-weight: 600;
-            font-size: 0.72rem;
+            font-weight: 700;
+            font-size: 0.78rem;
             cursor: pointer;
             transition: all 0.15s ease;
+            box-shadow: 0 2px 5px rgba(136, 19, 55, 0.08);
         }
 
         .img-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
+            border-color: #f472b6;
+            background: #fff1f2;
         }
 
         .img-btn.active {
-            background: #f43f5e;
+            background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
             color: #ffffff;
             border-color: #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(225, 29, 72, 0.32);
         }
 
         .zoom-btn {
-            background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
-            color: #713f12;
-            border: 1px solid #ffffff;
-            padding: 6px 14px;
-            border-radius: 12px;
+            background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+            color: #881337;
+            border: 1.5px solid #fda4af;
+            padding: 7px 16px;
+            border-radius: 999px;
             font-family: 'Fredoka', cursive, sans-serif;
             font-weight: 700;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             cursor: pointer;
-            margin-top: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-top: 10px;
+            box-shadow: 0 3px 0 #f472b6;
+            transition: transform 0.1s ease;
+        }
+
+        .zoom-btn:hover {
+            background: #ffd6dc;
         }
 
         .zoom-btn:active {
-            transform: scale(0.95);
-        }
-
-        .btn-back {
-            grid-column: 1 / -1;
-            justify-self: center;
-            margin-top: 10px;
-            background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 60%, #f472b6 100%);
-            color: #881337;
-            text-decoration: none;
-            font-weight: 700;
-            padding: 10px 24px;
-            border-radius: 20px;
-            border: 1px solid #fda4af;
-            box-shadow: 0 4px 0 #be185d, 0 5px 8px rgba(0,0,0,0.25);
-            transition: all 0.1s ease;
-        }
-
-        .btn-back:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 #be185d;
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #f472b6;
         }
 
         /* Modal para la imagen ampliada */
@@ -218,11 +272,9 @@
             display: none;
             position: fixed;
             z-index: 1000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
+            inset: 0;
+            background-color: rgba(76, 5, 25, 0.85);
+            backdrop-filter: blur(6px);
             justify-content: center;
             align-items: center;
             flex-direction: column;
@@ -232,23 +284,35 @@
         .modal-img {
             max-width: 90%;
             max-height: 80vh;
-            border-radius: 16px;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 20px;
             border: 4px solid #fecdd3;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.45);
             object-fit: contain;
         }
 
         .modal-close {
-            margin-top: 15px;
-            background: #f43f5e;
+            margin-top: 16px;
+            background: linear-gradient(180deg, #f43f5e 0%, #be185d 100%);
             color: white;
-            border: 2px solid white;
-            padding: 8px 20px;
-            border-radius: 20px;
+            border: 2px solid #ffffff;
+            padding: 9px 22px;
+            border-radius: 999px;
             font-family: 'Fredoka', cursive, sans-serif;
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+
+        @media (max-width: 920px) {
+            .board {
+                grid-template-columns: 1fr;
+            }
+            .image-stage {
+                height: 240px;
+            }
         }
     </style>
 </head>
@@ -258,6 +322,7 @@
         <div class="board">
             
             <div class="header-title">
+                <span class="header-pill">Entrega N° 1 • Taller de Interfaces</span>
                 <h1>LÁMINA DE ANÁLISIS DE INTERFACES</h1>
                 <p>Electrodoméstico Cotidiano: Tostadora Eléctrica</p>
             </div>
@@ -287,7 +352,10 @@
 
             <!-- Columna Central: Visor con Selector y Zoom -->
             <div class="center-display">
-                <img id="mainImage" src="imagenes/input.jpg" class="toaster-img" alt="Input" onclick="openModal()">
+                <div class="image-stage" onclick="openModal()" title="Haz clic para ampliar">
+                    <img id="mainImage" src="imagenes/input.jpg" class="toaster-img" alt="Diagrama de Inputs">
+                </div>
+                <div class="img-caption" id="imgCaption">Vista actual: Diagrama de Entradas (Inputs)</div>
                 
                 <div class="img-selector">
                     <button class="img-btn active" onclick="changeImage(0)">Inputs</button>
@@ -321,41 +389,45 @@
                 </div>
             </div>
 
-           
-
         </div>
     </div>
 
     <!-- Modal para ver la imagen en pantalla completa -->
     <div id="imageModal" class="modal" onclick="closeModal()">
-        <img id="modalImg" class="modal-img" src="" alt="Imagen Ampliada">
+        <img id="modalImg" class="modal-img" src="" alt="Imagen Ampliada" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeModal()">✖ Cerrar Vista Ampliada</button>
     </div>
 
     <script>
-        // Rutas de tu carpeta de imágenes
-        const images = [
-            "imagenes/input.jpg",
-            "imagenes/output.jpg",
-            "imagenes/vista explotada.jpg"
+        const views = [
+            {
+                src: "imagenes/input.jpg",
+                caption: "Vista actual: Diagrama de Entradas (Inputs)"
+            },
+            {
+                src: "imagenes/output.jpg",
+                caption: "Vista actual: Diagrama de Salidas (Outputs)"
+            },
+            {
+                src: "imagenes/vista explotada.jpg",
+                caption: "Vista actual: Despiece y Vista Explotada"
+            }
         ];
 
         let currentIndex = 0;
 
         function changeImage(index) {
             const mainImg = document.getElementById('mainImage');
+            const imgCaption = document.getElementById('imgCaption');
             const buttons = document.querySelectorAll('.img-btn');
 
-            if (images[index]) {
+            if (views[index]) {
                 currentIndex = index;
-                mainImg.src = images[index];
+                mainImg.src = views[index].src;
+                imgCaption.textContent = views[index].caption;
                 
                 buttons.forEach((btn, i) => {
-                    if (i === index) {
-                        btn.classList.add('active');
-                    } else {
-                        btn.classList.remove('active');
-                    }
+                    btn.classList.toggle('active', i === index);
                 });
             }
         }
@@ -363,13 +435,17 @@
         function openModal() {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImg');
-            modalImg.src = images[currentIndex];
+            modalImg.src = views[currentIndex].src;
             modal.style.display = 'flex';
         }
 
         function closeModal() {
             document.getElementById('imageModal').style.display = 'none';
         }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
     </script>
 </body>
 </html>

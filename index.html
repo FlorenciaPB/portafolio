@@ -21,42 +21,86 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #fdf2f8 url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;
-            padding: 1.5rem 1rem;
+            background-color: #fce7f3;
+            padding: 2rem 1rem;
             position: relative;
+            overflow-x: hidden;
         }
 
-        body::before {
-            content: '';
+        /* Capa de ondas de agua detrás del teléfono */
+        .ripple-layer {
             position: fixed;
             inset: 0;
-            background: rgba(253, 242, 248, 0.25);
-            z-index: 0;
             pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
         }
 
+        .water-ring {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            border: 2.5px solid rgba(225, 29, 72, 0.45);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(244, 114, 182, 0.12) 60%, transparent 75%);
+            box-shadow: 0 0 14px rgba(255, 255, 255, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: waterSplash 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .water-ring.ring-2 {
+            border-width: 2px;
+            border-color: rgba(244, 63, 94, 0.35);
+            animation-delay: 0.14s;
+            animation-duration: 1.55s;
+        }
+
+        .water-ring.ring-3 {
+            border-width: 1.5px;
+            border-color: rgba(255, 255, 255, 0.85);
+            animation-delay: 0.28s;
+            animation-duration: 1.7s;
+        }
+
+        @keyframes waterSplash {
+            0% {
+                width: 20px;
+                height: 20px;
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.4);
+            }
+            60% {
+                opacity: 0.5;
+            }
+            100% {
+                width: 780px;
+                height: 780px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Cuerpo del Nokia 6630 con acabado metálico rosado */
         .nokia-body {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             width: 360px;
             height: 775px;
-            background: linear-gradient(135deg,
-                #fce7f3 0%,
-                #f472b6 20%,
-                #f43f5e 45%,
-                #fda4af 55%,
-                #e11d48 80%,
+            background: linear-gradient(135deg, 
+                #fce7f3 0%, 
+                #f472b6 20%, 
+                #f43f5e 45%, 
+                #fda4af 55%, 
+                #e11d48 80%, 
                 #881337 100%);
             border-radius: 48px;
             border: 4px solid #fff1f2;
-            box-shadow:
-                0 30px 60px rgba(136, 19, 55, 0.4),
+            box-shadow: 
+                0 28px 55px rgba(136, 19, 55, 0.32),
                 inset 0 4px 10px rgba(255, 255, 255, 0.9),
-                inset 0 -8px 16px rgba(0, 0, 0, 0.5);
+                inset 0 -8px 16px rgba(0, 0, 0, 0.45);
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 18px 18px 20px;
+            padding: 18px 18px;
         }
 
         .nokia-body::after {
@@ -64,10 +108,10 @@
             position: absolute;
             inset: 0;
             border-radius: 44px;
-            background: linear-gradient(115deg,
-                rgba(255,255,255,0.4) 0%,
-                rgba(255,255,255,0.05) 40%,
-                transparent 50%,
+            background: linear-gradient(115deg, 
+                rgba(255,255,255,0.4) 0%, 
+                rgba(255,255,255,0.05) 40%, 
+                transparent 50%, 
                 rgba(255,255,255,0.15) 90%);
             pointer-events: none;
         }
@@ -82,8 +126,8 @@
         }
 
         .camera-lens {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             background: radial-gradient(circle, #f472b6 0%, #be185d 40%, #4c0519 100%);
             border: 3px solid #fecdd3;
@@ -92,7 +136,7 @@
 
         .nokia-logo {
             font-weight: 700;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             letter-spacing: 2px;
             color: #ffffff;
             text-shadow: 0 2px 4px rgba(76, 5, 25, 0.6), 0 0 8px rgba(255,255,255,0.5);
@@ -116,13 +160,11 @@
             height: 100%;
             background: linear-gradient(180deg, #831843 0%, #be185d 50%, #f43f5e 100%);
             border-radius: 10px;
-            padding: 11px 12px;
+            padding: 11px;
             color: #fff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
-            overflow: hidden;
         }
 
         .status-bar {
@@ -132,7 +174,7 @@
             font-size: 0.78rem;
             font-weight: 600;
             color: #ffe4e6;
-            border-bottom: 1px dashed rgba(255,255,255,0.35);
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
             padding-bottom: 4px;
         }
 
@@ -149,11 +191,6 @@
             border-radius: 1px;
         }
 
-        .battery-bars span:nth-child(1) { height: 5px; }
-        .battery-bars span:nth-child(2) { height: 7px; }
-        .battery-bars span:nth-child(3) { height: 9px; }
-        .battery-bars span:nth-child(4) { height: 11px; }
-
         .screen-content {
             flex-grow: 1;
             display: flex;
@@ -161,8 +198,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 6px 2px;
-            transition: opacity 0.15s ease;
+            padding: 6px 0;
         }
 
         .screen-tag {
@@ -191,7 +227,7 @@
         }
 
         .screen-footer {
-            border-top: 1px dashed rgba(255,255,255,0.35);
+            border-top: 1px dashed rgba(255,255,255,0.3);
             padding-top: 4px;
             display: flex;
             justify-content: space-between;
@@ -208,6 +244,7 @@
             margin-top: 14px;
         }
 
+        /* Joystick central sin flechas */
         .joystick-outer {
             width: 72px;
             height: 72px;
@@ -239,20 +276,21 @@
             font-size: 0.88rem;
         }
 
-        .joystick-btn:active {
+        .joystick-btn:active, .joystick-btn.active {
             transform: scale(0.92);
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
         }
 
+        /* Rejilla de 4 filas (1-9, *, 0, #) */
         .num-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 9px;
-            width: 266px;
+            width: 264px;
         }
 
         .key-btn {
-            height: 41px;
+            height: 42px;
             background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 60%, #f472b6 100%);
             border: 1px solid #fda4af;
             border-radius: 15px;
@@ -266,13 +304,13 @@
         }
 
         .key-btn:active, .key-btn.active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #be185d, inset 0 2px 4px rgba(0,0,0,0.2);
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #be185d, inset 0 2px 4px rgba(0,0,0,0.2);
             background: #fecdd3;
         }
 
         .key-num {
-            font-size: 1.18rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #881337;
             line-height: 1;
@@ -283,16 +321,17 @@
             font-size: 0.58rem;
             color: #9f1239;
             font-weight: 600;
-            line-height: 1.1;
         }
 
-        /* Visor modal con botón para regresar al celular */
+        /* Visor integrado con botón "← Volver al Celular" */
         .viewer-overlay {
-            display: none;
             position: fixed;
             inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #1a0510;
             z-index: 9999;
-            background: #1f0712;
+            display: none;
             flex-direction: column;
         }
 
@@ -300,7 +339,7 @@
             display: flex;
         }
 
-        .viewer-bar {
+        .viewer-topbar {
             height: 54px;
             background: linear-gradient(90deg, #881337 0%, #be185d 50%, #e11d48 100%);
             border-bottom: 2px solid #fecdd3;
@@ -309,10 +348,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
         }
 
-        .back-phone-btn {
+        .btn-back-phone {
             background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 100%);
             color: #881337;
             border: 2px solid #fda4af;
@@ -320,52 +360,58 @@
             padding: 7px 16px;
             font-family: 'Fredoka', cursive, sans-serif;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
             box-shadow: 0 3px 0 #9f1239;
             transition: transform 0.1s ease;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .back-phone-btn:active {
+        .btn-back-phone:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 #9f1239;
         }
 
         .viewer-title {
-            color: #fff1f2;
+            color: #ffffff;
             font-size: 0.95rem;
-            font-weight: 600;
+            font-weight: 700;
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            white-space: nowrap;
+            text-align: center;
         }
 
-        .external-link-btn {
+        .btn-external {
             color: #fef08a;
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
-            border: 1px solid rgba(254, 240, 138, 0.5);
-            padding: 5px 12px;
+            background: rgba(76, 5, 25, 0.55);
+            border: 1px solid #fda4af;
+            padding: 6px 12px;
             border-radius: 999px;
             white-space: nowrap;
-            transition: background 0.15s ease;
         }
 
-        .external-link-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
+        .btn-external:hover {
+            background: rgba(76, 5, 25, 0.85);
         }
 
         .viewer-frame {
-            flex: 1;
             width: 100%;
+            height: 100%;
+            flex: 1;
             border: none;
             background: #ffffff;
         }
     </style>
 </head>
 <body>
+
+    <div class="ripple-layer" id="rippleLayer"></div>
 
     <div class="nokia-body">
         <div class="top-decor">
@@ -377,30 +423,32 @@
             <div class="screen-inner">
                 <div class="status-bar">
                     <span>Nokia 3G</span>
-                    <span>
+                    <div>
                         <span id="timeDisplay">12:00</span>
-                        <span class="battery-bars" aria-hidden="true">
-                            <span></span><span></span><span></span><span></span>
+                        <span class="battery-bars">
+                            <span style="height:5px;"></span>
+                            <span style="height:8px;"></span>
+                            <span style="height:11px;"></span>
                         </span>
-                    </span>
+                    </div>
                 </div>
 
-                <div class="screen-content" id="screenContent">
+                <div class="screen-content">
                     <div class="screen-tag" id="screenTag">TALLER DE INTERFACES</div>
                     <div class="screen-title" id="screenTitle">MI PORTAFOLIO</div>
                     <div class="screen-desc" id="screenDesc">Presiona las teclas (1 al 0) para ver cada entrega. Presiona OK (Centro) para abrirla.</div>
                 </div>
 
                 <div class="screen-footer">
-                    <span id="leftSoftKey">[ * Inicio ]</span>
-                    <span id="rightSoftKey">OK (Abrir)</span>
+                    <span>[ * Inicio ]</span>
+                    <span>OK (Centro)</span>
                 </div>
             </div>
         </div>
 
         <div class="keypad-section">
             <div class="joystick-outer">
-                <button class="joystick-btn" id="btnCenter" title="Abrir entrega seleccionada">OK</button>
+                <button class="joystick-btn" id="btnCenter">OK</button>
             </div>
 
             <div class="num-grid">
@@ -413,83 +461,83 @@
                 <div class="key-btn" data-id="7"><span class="key-num">7</span><span class="key-sub">pqrs</span></div>
                 <div class="key-btn" data-id="8"><span class="key-num">8</span><span class="key-sub">tuv</span></div>
                 <div class="key-btn" data-id="9"><span class="key-num">9</span><span class="key-sub">wxyz</span></div>
-                <div class="key-btn" data-id="*"><span class="key-num">*</span><span class="key-sub">+ inicio</span></div>
-                <div class="key-btn" data-id="0"><span class="key-num">0</span><span class="key-sub">espacio</span></div>
-                <div class="key-btn" data-id="#"><span class="key-num">#</span><span class="key-sub">⇧ índice</span></div>
+                <div class="key-btn" data-id="*"><span class="key-num">*</span><span class="key-sub">+</span></div>
+                <div class="key-btn" data-id="0"><span class="key-num">0</span><span class="key-sub">␣</span></div>
+                <div class="key-btn" data-id="#"><span class="key-num">#</span><span class="key-sub">⇧</span></div>
             </div>
         </div>
     </div>
 
-    <!-- Visor integrado para navegar entregas y regresar al Nokia -->
+    <!-- Visor integrado para volver al celular -->
     <div class="viewer-overlay" id="viewerOverlay">
-        <div class="viewer-bar">
-            <button class="back-phone-btn" id="backPhoneBtn">← Volver al Celular</button>
+        <div class="viewer-topbar">
+            <button class="btn-back-phone" id="btnBackPhone">← Volver al Celular</button>
             <div class="viewer-title" id="viewerTitle">Entrega</div>
-            <a class="external-link-btn" id="externalLinkBtn" href="#" target="_blank" rel="noopener noreferrer">Nueva pestaña ↗</a>
+            <a class="btn-external" id="btnExternal" href="#" target="_blank" rel="noopener">Abrir aparte ↗</a>
         </div>
         <iframe class="viewer-frame" id="viewerFrame" src="about:blank" allow="camera; microphone; serial; xr-spatial-tracking; fullscreen"></iframe>
     </div>
 
     <script>
         const entregas = {
-            1: {
+            "1": {
                 tag: "Entrega N° 1",
                 title: "Lámina de Análisis de Interfaces",
-                desc: "Identificación y clasificación visual de entradas (inputs) y salidas (outputs) de una tostadora.",
+                desc: "Identificación y clasificación visual de entradas (inputs) y salidas (outputs) de un electrodoméstico de uso cotidiano (Tostadora).",
                 url: "entrega1/index.html"
             },
-            2: {
+            "2": {
                 tag: "Entrega N° 2",
                 title: "Edición de Sonido & Web Interactiva",
-                desc: "Experiencia educativa lúdica e interactiva para la web centrada en sonido procesado en DAW.",
+                desc: "Experiencia educativa lúdica e interactiva para la web en la que el sonido procesado en DAW es el pilar central.",
                 url: "entrega2/index.html"
             },
-            3: {
+            "3": {
                 tag: "Entrega N° 3",
                 title: "Síntesis y Control Sonoro en Max/MSP",
-                desc: "Parche en Max/MSP para síntesis de audio y manipulación de muestras en tiempo real.",
+                desc: "Parche en Max/MSP para síntesis de audio y manipulación de muestras en tiempo real en Presentation Mode.",
                 url: "entrega3/index.html"
             },
-            4: {
+            "4": {
                 tag: "Entrega N° 4",
                 title: "Sonificación de Datos e Imágenes",
-                desc: "Traducción de información visual y estructurada a parámetros audibles en plataforma web.",
+                desc: "Traducción de información visual y estructurada a parámetros audibles mediante plataforma web interactiva.",
                 url: "entrega4/index.html"
             },
-            5: {
+            "5": {
                 tag: "Entrega N° 5",
-                title: "Controlador Físico & Juego Musical",
-                desc: "Controlador Arduino físico con potenciómetro y botón vinculado a experiencia musical web.",
+                title: "Controlador Físico en Arduino",
+                desc: "Controlador impreso en 3D con potenciómetro y pulsador conectado vía Web Serial a un juego musical web.",
                 url: "https://florenciapb.github.io/Entrega1ControladorFisico/"
             },
-            6: {
+            "6": {
                 tag: "Entrega N° 6",
-                title: "Sistema Interactivo Web & Hardware",
-                desc: "Sistema interactivo conectado que integra sensores físicos e interfaz web en tiempo real.",
+                title: "Sistema Interactivo: Faro Morse",
+                desc: "Traducción de reconocimiento de voz a código Morse mediante Web Serial y tira LED WS2812 en Arduino Uno.",
                 url: "https://florenciapb.github.io/Entrega2SistemaInteractivo/"
             },
-            7: {
+            "7": {
                 tag: "Entrega N° 7",
                 title: "Realidad Virtual & Paisajes 360°",
-                desc: "Explorador inmersivo de paisajes virtuales en 360° con navegación WebXR en A-Frame.",
+                desc: "Experiencia inmersiva WebXR en A-Frame con teletransportadores activados por mirada (gaze).",
                 url: "https://florenciapb.github.io/realidadvirtualpaisajes/"
             },
-            8: {
+            "8": {
                 tag: "Entrega N° 8",
                 title: "Cortadora de Fruta con MediaPipe",
-                desc: "Juego web interactivo controlado mediante detección corporal y gestual con MediaPipe.",
+                desc: "Juego web controlado por detección de movimiento y gestos corporales en tiempo real mediante cámara.",
                 url: "https://florenciapb.github.io/cortadoradefruta.medipipe/"
             },
-            9: {
+            "9": {
                 tag: "Entrega N° 9",
                 title: "Concurso Chile Re-descubre",
-                desc: "Proyecto interactivo lúdico dedicado al patrimonio y cultura de Chile.",
+                desc: "Memorice educativo interactivo sobre la cultura Chinchorro y patrimonio arqueológico.",
                 url: "https://florenciapb.github.io/concursoChileRe-descubre/"
             },
-            0: {
+            "0": {
                 tag: "Entrega N° 10",
                 title: "Realidad Aumentada con AR.js",
-                desc: "Experiencia de realidad aumentada basada en marcador NFT e interacción 3D en navegador.",
+                desc: "Superposición de contenido 3D en tiempo real sobre marcador NFT personalizado en A-Frame y AR.js.",
                 url: "https://florenciapb.github.io/Ar.js/"
             }
         };
@@ -500,35 +548,49 @@
         const btnCenter = document.getElementById('btnCenter');
         const timeDisplay = document.getElementById('timeDisplay');
         const keys = document.querySelectorAll('.key-btn');
+        const rippleLayer = document.getElementById('rippleLayer');
 
         const viewerOverlay = document.getElementById('viewerOverlay');
         const viewerFrame = document.getElementById('viewerFrame');
         const viewerTitle = document.getElementById('viewerTitle');
-        const externalLinkBtn = document.getElementById('externalLinkBtn');
-        const backPhoneBtn = document.getElementById('backPhoneBtn');
+        const btnBackPhone = document.getElementById('btnBackPhone');
+        const btnExternal = document.getElementById('btnExternal');
 
-        let currentUrl = "";
-        let currentTitle = "";
-
-        // Sonido retro sintetizado al presionar teclas
+        let currentUrl = "entrega1/index.html";
+        let currentTitle = "Entrega N° 1 - Lámina de Análisis de Interfaces";
         let audioCtx = null;
-        function playKeyTone(freq = 620) {
+
+        function playTone(freq = 660) {
             try {
-                if (!audioCtx) {
-                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 if (audioCtx.state === 'suspended') audioCtx.resume();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.065);
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
                 osc.start();
-                osc.stop(audioCtx.currentTime + 0.065);
+                osc.stop(audioCtx.currentTime + 0.09);
             } catch (e) {}
+        }
+
+        function crearOndaAgua(element) {
+            if (!element) return;
+            const rect = element.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            ['', 'ring-2', 'ring-3'].forEach(cls => {
+                const ring = document.createElement('div');
+                ring.className = `water-ring ${cls}`.trim();
+                ring.style.left = `${x}px`;
+                ring.style.top = `${y}px`;
+                rippleLayer.appendChild(ring);
+                ring.addEventListener('animationend', () => ring.remove());
+            });
         }
 
         function updateTime() {
@@ -538,39 +600,33 @@
         setInterval(updateTime, 1000);
         updateTime();
 
-        function showHome() {
-            screenTag.textContent = "TALLER DE INTERFACES";
-            screenTitle.textContent = "MI PORTAFOLIO";
-            screenDesc.textContent = "Presiona las teclas (1 al 0) para ver cada entrega. Presiona OK (Centro) para abrirla.";
-            currentUrl = "";
-            currentTitle = "";
-        }
-
-        function selectKey(id) {
+        function seleccionarTecla(id, btnElement) {
             keys.forEach(k => k.classList.remove('active'));
-            const targetKey = document.querySelector(`.key-btn[data-id="${id}"]`);
-            if (targetKey) targetKey.classList.add('active');
+            if (btnElement) {
+                btnElement.classList.add('active');
+                crearOndaAgua(btnElement);
+            }
 
             if (id === '*') {
-                playKeyTone(480);
-                showHome();
+                playTone(520);
+                screenTag.textContent = "TALLER DE INTERFACES";
+                screenTitle.textContent = "MI PORTAFOLIO";
+                screenDesc.textContent = "Presiona las teclas (1 al 0) para ver cada entrega. Presiona OK (Centro) para abrirla.";
+                currentUrl = "#";
                 return;
             }
 
             if (id === '#') {
-                playKeyTone(520);
-                screenTag.textContent = "ÍNDICE DE ENTREGAS";
-                screenTitle.textContent = "TECLAS 1 AL 0";
-                screenDesc.textContent = "1-4: Taller • 5-6: Arduino • 7: VR 360° • 8: MediaPipe • 9: Chile • 0: AR.js";
-                currentUrl = "";
-                currentTitle = "";
+                playTone(580);
+                screenTag.textContent = "ÍNDICE RÁPIDO";
+                screenTitle.textContent = "ENTREGAS 1 A 10";
+                screenDesc.textContent = "1-4: Web/Sonido | 5-6: Arduino | 7: VR | 8: MediaPipe | 9: Chinchorro | 0: AR.js";
+                currentUrl = "#";
                 return;
             }
 
-            const numId = Number(id);
-            playKeyTone(560 + (numId === 0 ? 10 : numId) * 35);
-
             if (entregas[id]) {
+                playTone(620 + (parseInt(id, 10) || 10) * 28);
                 screenTag.textContent = entregas[id].tag;
                 screenTitle.textContent = entregas[id].title;
                 screenDesc.textContent = entregas[id].desc;
@@ -579,48 +635,51 @@
             }
         }
 
-        function openDelivery() {
-            playKeyTone(880);
-            if (!currentUrl || currentUrl === "#") {
-                screenTag.textContent = "SELECCIONA UNA TECLA";
-                screenTitle.textContent = "ELIGE DEL 1 AL 0";
-                screenDesc.textContent = "Primero presiona una tecla numérica (1 al 0) y luego pulsa OK para abrir el proyecto.";
-                return;
+        function abrirEntregaActual() {
+            crearOndaAgua(btnCenter);
+            if (currentUrl && currentUrl !== "#") {
+                playTone(880);
+                viewerTitle.textContent = currentTitle;
+                btnExternal.href = currentUrl;
+                viewerFrame.src = currentUrl;
+                viewerOverlay.classList.add('open');
+            } else {
+                playTone(300);
             }
-            viewerTitle.textContent = currentTitle;
-            externalLinkBtn.href = currentUrl;
-            viewerFrame.src = currentUrl;
-            viewerOverlay.classList.add('open');
         }
 
-        function closeDelivery() {
-            playKeyTone(440);
+        function cerrarVisor() {
+            playTone(440);
             viewerOverlay.classList.remove('open');
             viewerFrame.src = "about:blank";
         }
 
         keys.forEach(key => {
             key.addEventListener('click', () => {
-                selectKey(key.getAttribute('data-id'));
+                const id = key.getAttribute('data-id');
+                seleccionarTecla(id, key);
             });
         });
 
-        btnCenter.addEventListener('click', openDelivery);
-        backPhoneBtn.addEventListener('click', closeDelivery);
+        btnCenter.addEventListener('click', abrirEntregaActual);
+        btnBackPhone.addEventListener('click', cerrarVisor);
 
-        // Soporte para teclado físico
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && viewerOverlay.classList.contains('open')) {
-                closeDelivery();
+                cerrarVisor();
                 return;
             }
+
             if (viewerOverlay.classList.contains('open')) return;
 
             if (/^[0-9*#]$/.test(e.key)) {
-                selectKey(e.key);
+                const btn = document.querySelector(`.key-btn[data-id="${e.key}"]`);
+                seleccionarTecla(e.key, btn);
             } else if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                openDelivery();
+                btnCenter.classList.add('active');
+                setTimeout(() => btnCenter.classList.remove('active'), 120);
+                abrirEntregaActual();
             }
         });
     </script>

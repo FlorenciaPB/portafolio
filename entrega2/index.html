@@ -17,8 +17,13 @@
 
     body {
       font-family: 'Fredoka', cursive, sans-serif;
-      background: #fdf2f8 url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1600&auto=format&fit=crop') center/cover fixed no-repeat;
-      color: #fff;
+      /* Fondo espejo de agua Y2K acorde al portafolio y la lámina */
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 82% 18%, rgba(249, 168, 212, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 78% 82%, rgba(244, 114, 182, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 45%, #fce7f3 100%);
+      color: #881337;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -27,70 +32,69 @@
       overflow-x: hidden;
     }
 
-    /* Marco exterior metálico rosado estilo Nokia */
+    /* Marco exterior metálico rosado */
     .frame {
       width: 1000px;
       max-width: 98vw;
       background: linear-gradient(135deg, 
           #fce7f3 0%, 
-          #f472b6 20%, 
-          #f43f5e 45%, 
-          #fda4af 55%, 
-          #e11d48 80%, 
-          #881337 100%);
-      border: 4px solid #fff1f2;
-      border-radius: 40px;
-      padding: 20px;
-      box-shadow: 0 30px 60px rgba(136, 19, 55, 0.4), inset 0 4px 10px rgba(255, 255, 255, 0.9);
+          #f472b6 22%, 
+          #f43f5e 48%, 
+          #fda4af 60%, 
+          #e11d48 85%, 
+          #9f1239 100%);
+      border: 4px solid #ffffff;
+      border-radius: 38px;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(136, 19, 55, 0.28), inset 0 4px 10px rgba(255, 255, 255, 0.9);
       position: relative;
     }
 
-    /* Pantalla interna morada */
+    /* Tablero interior claro estilo rosa perla */
     .board {
-      background-color: #2e1065;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fdf2f8 100%);
       border: 3px solid #fecdd3;
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 24px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
-      color: #fff;
+      box-shadow: inset 0 2px 12px rgba(244, 63, 94, 0.08);
+      color: #881337;
     }
 
     header {
       text-align: center;
-      border-bottom: 2px dashed rgba(255,255,255,0.3);
-      padding-bottom: 8px;
+      border-bottom: 2px dashed #fda4af;
+      padding-bottom: 10px;
       width: 100%;
     }
 
     h1 {
       font-size: 1.8rem;
       font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      color: #881337;
+      letter-spacing: 0.5px;
     }
 
     p.instructions {
-      color: #fef08a;
-      font-size: 0.85rem;
-      margin-top: 2px;
+      color: #be185d;
+      font-size: 0.88rem;
+      margin-top: 3px;
       font-weight: 600;
     }
 
     .hud-panel {
       width: 100%;
-      background: rgba(131, 24, 67, 0.5);
-      border: 1px solid #fda4af;
+      background: #ffffff;
+      border: 2px solid #fbcfe8;
       border-radius: 16px;
       padding: 10px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 14px rgba(190, 24, 93, 0.08);
     }
 
     .hud-badge {
@@ -101,29 +105,29 @@
 
     .hud-label {
       font-size: 0.7rem;
-      color: #ffe4e6;
+      color: #be185d;
       text-transform: uppercase;
       letter-spacing: 1px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .hud-value {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: #fef08a;
+      color: #881337;
     }
 
     .btn-action {
-      background: linear-gradient(180deg, #f43f5e 0%, #be185d 100%);
-      color: #fff;
-      border: 1px solid #ffffff;
-      padding: 8px 18px;
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 9px 20px;
       font-size: 0.9rem;
       font-family: 'Fredoka', cursive, sans-serif;
       font-weight: 700;
-      border-radius: 12px;
+      border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
       transition: all 0.2s ease;
     }
 
@@ -133,27 +137,27 @@
     }
 
     .btn-action:disabled {
-      background: #4c0519;
-      color: #fda4af;
+      background: #fbcfe8;
+      color: #9f1239;
       box-shadow: none;
       cursor: not-allowed;
       transform: none;
-      border-color: #881337;
+      border-color: #f9a8d4;
     }
 
     .timer-bar-container {
       width: 100%;
-      height: 8px;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 10px;
+      height: 9px;
+      background: #ffe4e6;
+      border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1.5px solid #fecdd3;
     }
 
     .timer-bar {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #fef08a, #f43f5e);
+      background: linear-gradient(90deg, #f472b6, #e11d48);
       transition: width 0.1s linear;
     }
 
@@ -161,10 +165,11 @@
       position: relative;
       width: 100%;
       height: 390px;
-      background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 68%, #4c1d95 100%);
-      border: 2px solid #fecdd3;
-      border-radius: 16px;
-      box-shadow: inset 0 0 24px rgba(0,0,0,0.65);
+      /* Cielo atardecer rosa suave para que destaquen el pollito y las esferas */
+      background: linear-gradient(180deg, #ffe4e6 0%, #fbcfe8 55%, #f9a8d4 100%);
+      border: 2.5px solid #fda4af;
+      border-radius: 18px;
+      box-shadow: inset 0 0 20px rgba(225, 29, 72, 0.12);
       overflow: hidden;
     }
 
@@ -176,11 +181,8 @@
 
     .victory-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(46, 16, 101, 0.9);
+      inset: 0;
+      background: rgba(255, 241, 242, 0.88);
       backdrop-filter: blur(6px);
       display: none;
       flex-direction: column;
@@ -191,24 +193,25 @@
     }
 
     .victory-card {
-      background: linear-gradient(180deg, #831843 0%, #be185d 100%);
-      border: 2px solid #fecdd3;
-      padding: 25px 35px;
-      border-radius: 20px;
+      background: #ffffff;
+      border: 3px solid #f472b6;
+      padding: 26px 36px;
+      border-radius: 24px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 12px 30px rgba(136, 19, 55, 0.2);
     }
 
     .victory-card h2 {
       font-size: 1.8rem;
-      color: #ffffff;
+      color: #881337;
       margin-bottom: 6px;
     }
 
     .victory-card p {
-      color: #fef08a;
+      color: #be185d;
       margin-bottom: 16px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
     .controls-bar {
@@ -221,17 +224,17 @@
 
     .control-btn {
       flex: 1;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid #fda4af;
-      color: #ffffff;
+      padding: 11px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 100%);
+      border: 2px solid #fda4af;
+      color: #881337;
       font-weight: 700;
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 0.95rem;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.25);
-      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 #f472b6, 0 5px 10px rgba(136, 19, 55, 0.12);
+      transition: all 0.12s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -240,32 +243,14 @@
     }
 
     .control-btn:hover {
-      background: rgba(244, 63, 94, 0.5);
-      border-color: #ffffff;
+      background: #fff1f2;
+      border-color: #f43f5e;
     }
 
     .control-btn:active {
-      transform: translateY(2px);
-      background: #f43f5e;
-    }
-
-    .btn-back {
-      background: linear-gradient(180deg, #ffffff 0%, #ffe4e6 60%, #f472b6 100%);
-      color: #881337;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 10px 24px;
-      border-radius: 20px;
-      border: 1px solid #fda4af;
-      box-shadow: 0 4px 0 #be185d, 0 5px 8px rgba(0,0,0,0.25);
-      transition: all 0.1s ease;
-      margin-top: 5px;
-      font-size: 0.85rem;
-    }
-
-    .btn-back:active {
-      transform: translateY(4px);
-      box-shadow: 0 0 0 #be185d;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #f472b6;
+      background: #fecdd3;
     }
 
     @media (max-width: 600px) {
@@ -273,8 +258,8 @@
         height: 320px;
       }
       .control-btn {
-        font-size: 0.8rem;
-        padding: 8px;
+        font-size: 0.82rem;
+        padding: 9px;
       }
     }
   </style>
@@ -422,17 +407,17 @@
     let eggs = [];
     let particles = [];
     let targets = [];
-    let stars = [];
+    let sparkles = [];
 
     const keys = { left: false, right: false };
 
-    function generarEstrellas() {
-      stars = [];
-      for (let i = 0; i < 38; i++) {
-        stars.push({
+    function generarDestellos() {
+      sparkles = [];
+      for (let i = 0; i < 32; i++) {
+        sparkles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * (canvas.height - 85),
-          r: Math.random() * 1.8 + 0.6,
+          r: Math.random() * 2.4 + 1,
           phase: Math.random() * Math.PI * 2
         });
       }
@@ -453,7 +438,7 @@
           t.y = Math.min(Math.max(t.radius + 20, t.y), canvas.height - 150);
         });
 
-        generarEstrellas();
+        generarDestellos();
       }
     }
 
@@ -553,12 +538,12 @@
       }
     }
 
-    /* ESCENARIO DE FONDO CON ESTRELLAS Y PRADERA */
+    /* ESCENARIO ROSADO CON DESTELLOS BLANCOS Y PRADERA FUCSIA */
     function dibujarEscenario(time) {
-      // Estrellas titilantes
-      stars.forEach(s => {
+      // Destellos blancos suaves en el cielo rosado
+      sparkles.forEach(s => {
         const alpha = 0.35 + 0.55 * Math.sin(time * 0.003 + s.phase);
-        ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -567,9 +552,9 @@
       // Pradera inferior donde se apoya el pollito
       const groundY = canvas.height - 28;
       const grassGrad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
-      grassGrad.addColorStop(0, '#ec4899');
-      grassGrad.addColorStop(0.35, '#9d174d');
-      grassGrad.addColorStop(1, '#500724');
+      grassGrad.addColorStop(0, '#f43f5e');
+      grassGrad.addColorStop(0.45, '#be185d');
+      grassGrad.addColorStop(1, '#881337');
 
       ctx.fillStyle = grassGrad;
       ctx.beginPath();
@@ -581,7 +566,7 @@
       ctx.fill();
 
       // Línea brillante superior del suelo
-      ctx.strokeStyle = 'rgba(254, 205, 211, 0.55)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(0, groundY + 4);
@@ -594,7 +579,7 @@
       ctx.save();
 
       // Sombra suave en el suelo
-      ctx.fillStyle = 'rgba(24, 5, 36, 0.45)';
+      ctx.fillStyle = 'rgba(136, 19, 55, 0.35)';
       ctx.beginPath();
       ctx.ellipse(x, y + 27, 26, 6.5, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -769,7 +754,7 @@
         if (t.highlight || t.wrong) {
           ctx.beginPath();
           ctx.arc(t.x, t.y, t.radius + 7, 0, Math.PI * 2);
-          ctx.fillStyle = t.wrong ? 'rgba(239, 68, 68, 0.35)' : 'rgba(255, 255, 255, 0.35)';
+          ctx.fillStyle = t.wrong ? 'rgba(239, 68, 68, 0.35)' : 'rgba(255, 255, 255, 0.55)';
           ctx.fill();
         }
 
@@ -783,8 +768,8 @@
         sphereGrad.addColorStop(1, t.palette.dark);
 
         ctx.fillStyle = sphereGrad;
-        ctx.shadowColor = t.palette.main;
-        ctx.shadowBlur = t.highlight ? 26 : 12;
+        ctx.shadowColor = 'rgba(136, 19, 55, 0.28)';
+        ctx.shadowBlur = t.highlight ? 22 : 10;
 
         ctx.beginPath();
         ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
@@ -806,7 +791,7 @@
           ctx.lineWidth = 4;
           ctx.stroke();
         } else {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
@@ -822,14 +807,17 @@
         const eggGrad = ctx.createRadialGradient(e.x - 2, e.y - 3, 1, e.x, e.y, e.radius * 1.3);
         eggGrad.addColorStop(0, '#ffffff');
         eggGrad.addColorStop(0.7, '#fef08a');
-        eggGrad.addColorStop(1, '#fde047');
+        eggGrad.addColorStop(1, '#facc15');
 
         ctx.fillStyle = eggGrad;
-        ctx.shadowColor = '#fef08a';
-        ctx.shadowBlur = 12;
+        ctx.shadowColor = 'rgba(234, 179, 8, 0.45)';
+        ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.ellipse(e.x, e.y, e.radius, e.radius * 1.32, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#ca8a04';
+        ctx.lineWidth = 1;
+        ctx.stroke();
         ctx.restore();
 
         let hit = false;

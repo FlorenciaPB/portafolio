@@ -133,14 +133,40 @@
       border: 0;
     }
 
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
     .video-caption {
       font-size: 0.8rem;
       font-weight: 600;
       color: #9f1239;
       background: #ffe4e6;
       border: 1.5px solid #fecdd3;
-      padding: 6px 16px;
+      padding: 7px 16px;
       border-radius: 999px;
+    }
+
+    .btn-youtube {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      border: 2px solid #ffffff;
+      padding: 7px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-youtube:hover {
+      transform: translateY(-2px);
+      background: #f43f5e;
     }
   </style>
 </head>
@@ -158,17 +184,20 @@
       <!-- Reproductor Incrustado de YouTube -->
       <div class="video-stage">
         <div class="video-wrapper">
-         <iframe 
-  src="https://www.youtube.com/embed/wULVk8W4BRI" 
-  title="Sintetizador en Max" 
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-  referrerpolicy="strict-origin-when-cross-origin"
-  allowfullscreen>
-</iframe>
+          <iframe 
+            src="https://www.youtube.com/embed/wULVk8W4BRI" 
+            title="Sintetizador en Max" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
 
-      <div class="video-caption">🎛️ Parche de síntesis y manipulación en tiempo real (Presentation Mode)</div>
+      <div class="footer-actions">
+        <div class="video-caption">🎛️ Parche de síntesis y manipulación en tiempo real (Presentation Mode)</div>
+        <a href="https://www.youtube.com/watch?v=wULVk8W4BRI" target="_blank" rel="noopener" class="btn-youtube">▶️ Abrir en YouTube ↗</a>
+      </div>
 
     </div>
   </div>
